@@ -65,21 +65,23 @@
   .hx5-foot{margin-top:14px}
 }
 
-/* round 2: the whole picture shows (frame keeps the photo's own 16:9), everything on one centre line */
+/* round 2: the whole picture shows (the frame keeps the photo's own ratio); the line under the picture
+   runs exactly as wide as the picture: the sentence on its right edge, the three facts on its left edge */
 .hx5 h1{max-width:none}
-.hx5-head .hx-note{max-width:52ch}
-.hx5-frame{width:min(100%, calc(39vh * 1.7924 + 28px), 1180px)}
+.hx5-frame{width:min(100%, calc(40vh * 1.7924 + 28px), 1180px)}
 .hx5-pic{height:auto;aspect-ratio:2400/1339}
 .hx5-pic img{animation:hx-fade 1.4s ease .2s both}
-.hx5-foot{justify-content:center;max-width:none}
-.hx5-foot .hx-facts{gap:0}
-.hx5-foot .hx-facts > div{text-align:center;padding:14px clamp(22px,3vw,44px) 0;min-width:0}
-.hx5-foot .hx-sep{width:1px;align-self:stretch;margin-top:14px;background:var(--line)}
+.hx5-foot{width:min(100%, calc(40vh * 1.7924 + 28px), 1180px);max-width:none;justify-content:space-between;align-items:flex-end}
+.hx5-foot .hx-note{text-align:right;margin:0}
+.hx5-foot .hx-facts{gap:clamp(24px,3vw,44px)}
+.hx5-foot .hx-facts > div{min-width:0;text-align:right}
+.hx5-foot .hx-facts b{text-align:right}
 @media (max-width:1300px){.hx5 h1{max-width:20ch}}
-@media (max-height:760px) and (min-width:1101px){.hx5-frame{width:min(100%, calc(30vh * 1.7924 + 28px))}}
+@media (max-height:760px) and (min-width:1101px){.hx5-frame,.hx5-foot{width:min(100%, calc(31vh * 1.7924 + 28px))}}
 @media (max-width:700px){
-  .hx5-frame{width:100%}
-  .hx5-foot{align-items:center}
-  .hx5-foot .hx-facts{display:flex;width:auto}
-  .hx5-foot .hx-facts > div{padding-inline:14px}
+  .hx5-frame,.hx5-foot{width:100%}
 }
+/* each fact: the figure and its label start on the same right edge, labels on one line */
+.hx5-foot .hx-facts > div{display:flex;flex-direction:column;align-items:flex-start}
+.hx5-foot .hx-facts span{white-space:nowrap}
+@media (max-width:700px){.hx5-foot .hx-facts span{white-space:normal}}
