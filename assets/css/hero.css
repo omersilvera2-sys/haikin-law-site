@@ -68,16 +68,16 @@
 /* round 2: the whole picture shows (the frame keeps the photo's own ratio); the line under the picture
    runs exactly as wide as the picture: the sentence on its right edge, the three facts on its left edge */
 .hx5 h1{max-width:none}
-.hx5-frame{width:min(100%, calc(40vh * 1.7924 + 28px), 1180px)}
-.hx5-pic{height:auto;aspect-ratio:2400/1339}
+.hx5-frame{width:min(100%, calc(40vh * 1.7778 + 28px), 1180px)}
+.hx5-pic{height:auto;aspect-ratio:16/9}
 .hx5-pic img{animation:hx-fade 1.4s ease .2s both}
-.hx5-foot{width:min(100%, calc(40vh * 1.7924 + 28px), 1180px);max-width:none;justify-content:space-between;align-items:flex-end}
+.hx5-foot{width:min(100%, calc(40vh * 1.7778 + 28px), 1180px);max-width:none;justify-content:space-between;align-items:flex-end}
 .hx5-foot .hx-note{text-align:right;margin:0}
 .hx5-foot .hx-facts{gap:clamp(24px,3vw,44px)}
 .hx5-foot .hx-facts > div{min-width:0;text-align:right}
 .hx5-foot .hx-facts b{text-align:right}
 @media (max-width:1300px){.hx5 h1{max-width:20ch}}
-@media (max-height:760px) and (min-width:1101px){.hx5-frame,.hx5-foot{width:min(100%, calc(31vh * 1.7924 + 28px))}}
+@media (max-height:760px) and (min-width:1101px){.hx5-frame,.hx5-foot{width:min(100%, calc(31vh * 1.7778 + 28px))}}
 @media (max-width:700px){
   .hx5-frame,.hx5-foot{width:100%}
 }
@@ -85,3 +85,5 @@
 .hx5-foot .hx-facts > div{display:flex;flex-direction:column;align-items:flex-start}
 .hx5-foot .hx-facts span{white-space:nowrap}
 @media (max-width:700px){.hx5-foot .hx-facts span{white-space:normal}}
+/* the team picture is a little brighter than the room: settle it into the dark page */
+.hx5-pic img{filter:brightness(.86) saturate(.92) contrast(1.02)}
