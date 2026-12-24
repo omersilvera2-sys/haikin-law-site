@@ -1,0 +1,66 @@
+/* ==========================================================
+   Opening screen "the window": headline on top, the office framed as one wide picture,
+   the facts beneath. No portrait; the rest of the site is untouched.
+   Motion: load only, once, strong ease-out; nothing moves on scroll.
+   ========================================================== */
+:root{--out:cubic-bezier(.23,1,.32,1)}
+.hx{position:relative;overflow:hidden}
+.hx .panel{position:relative;z-index:2}
+.hx-kick{display:flex;align-items:center;gap:14px;margin:0;font-size:.9375rem;letter-spacing:.02em;color:var(--mist)}
+.hx-kick::before{content:"";width:var(--rule-w);height:1px;background:var(--gold);flex:none}
+.hx h1{font-size:var(--t-hero);line-height:1.08;margin:0}
+.hx-note{margin:0;font-size:1.1875rem;max-width:44ch;opacity:.92;text-wrap:balance}
+.hx-facts{display:flex;gap:clamp(28px,4vw,56px);margin:0}
+.hx-facts > div{padding-top:14px;border-top:1px solid var(--gold);min-width:6.5em}
+.hx-facts b{display:block;font:400 clamp(1.9rem,min(3vw,4.6vh),2.6rem)/1 var(--f-display)}
+.hx-facts span{display:block;margin-top:8px;font-size:.875rem;color:var(--mist)}
+.hx-shade{position:relative;isolation:isolate}
+.hx-shade::before{content:"";position:absolute;z-index:-1;inset:-40px -60px;border-radius:40px;background:radial-gradient(closest-side,rgba(10,17,23,.62),rgba(10,17,23,0));filter:blur(10px);pointer-events:none}
+@keyframes hx-rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes hx-fade{from{opacity:0}to{opacity:1}}
+.hx [data-in]{animation:hx-rise .9s var(--out) both;animation-delay:calc(var(--i,0) * 90ms + 250ms)}
+@media (prefers-reduced-motion:reduce){.hx [data-in],.hx [data-fade]{animation:hx-fade .3s ease both!important}}
+
+/* ---------- 5 · The window ----------
+   Editorial: the headline on top, the office framed as one wide picture with corner marks
+   (like a featured clip), the facts beneath. The room returns behind the sections below. */
+.hx5{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;
+  background:linear-gradient(180deg,var(--ink) 0%,var(--ink) 82%,rgba(13,22,29,0) 100%)}
+.hx5 .panel{padding-block:clamp(104px,14vh,128px) clamp(84px,11vh,110px)}
+.hx5-head{display:flex;flex-direction:column;align-items:center;text-align:center;gap:clamp(12px,2vh,18px)}
+.hx5 .hx-kick::after{content:"";width:var(--rule-w);height:1px;background:var(--gold);flex:none}
+.hx5 h1{font-size:clamp(2.2rem,min(4.4vw,7vh),4.4rem);max-width:24ch}
+.hx5-frame{position:relative;margin:clamp(22px,4vh,40px) auto 0;width:100%;max-width:1180px;padding:14px}
+.hx5-frame::before,.hx5-frame::after,.hx5-frame i::before,.hx5-frame i::after{content:"";position:absolute;width:34px;height:34px;border:0 solid var(--gold)}
+.hx5-frame::before{top:0;right:0;border-top-width:1px;border-right-width:1px}
+.hx5-frame::after{top:0;left:0;border-top-width:1px;border-left-width:1px}
+.hx5-frame i::before{bottom:0;right:0;border-bottom-width:1px;border-right-width:1px}
+.hx5-frame i::after{bottom:0;left:0;border-bottom-width:1px;border-left-width:1px}
+.hx5-pic{position:relative;overflow:hidden;height:min(36vh,46vw,440px);background:#0b141a}
+.hx5-pic img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:50% 46%;filter:brightness(.82) saturate(.9);animation:hx-fade 1.4s ease .2s both, hx-push 18s ease-out .2s both}
+.hx5-pic::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(10,17,23,.45),rgba(10,17,23,0) 40%)}
+@keyframes hx-push{from{transform:scale(1.06)}to{transform:scale(1)}}
+.hx5-foot{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;margin:clamp(18px,3vh,30px) auto 0;max-width:1180px;padding-inline:14px}
+.hx5 .hx-note{max-width:38ch}
+
+@media (max-width:700px){
+  .hx-note{font-size:1.125rem}
+  .hx-kick{font-size:.875rem}
+  .hx5 .panel{padding-block:108px 56px}
+  .hx5 h1{font-size:2.3rem}
+  .hx5-frame{padding:10px}
+  .hx5-frame::before,.hx5-frame::after,.hx5-frame i::before,.hx5-frame i::after{width:24px;height:24px}
+  .hx5-pic{height:52vw}
+  .hx5-foot{flex-direction:column;align-items:flex-start;gap:24px}
+  .hx-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;width:100%}
+  .hx-facts > div{min-width:0}
+  .hx-facts b{font-size:2rem}
+  .hx5 .hx-kick::before,.hx5 .hx-kick::after{width:28px}
+}
+@media (max-height:760px) and (min-width:1101px){
+  .hx5 .panel{padding-block:96px 76px}
+  .hx5 h1{font-size:clamp(2rem,6.4vh,3.4rem)}
+  .hx5-pic{height:34vh}
+  .hx5-frame{margin-top:18px}
+  .hx5-foot{margin-top:14px}
+}
