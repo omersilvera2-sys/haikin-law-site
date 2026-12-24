@@ -64,3 +64,22 @@
   .hx5-frame{margin-top:18px}
   .hx5-foot{margin-top:14px}
 }
+
+/* round 2: the whole picture shows (frame keeps the photo's own 16:9), everything on one centre line */
+.hx5 h1{max-width:none}
+.hx5-head .hx-note{max-width:52ch}
+.hx5-frame{width:min(100%, calc(39vh * 1.7924 + 28px), 1180px)}
+.hx5-pic{height:auto;aspect-ratio:2400/1339}
+.hx5-pic img{animation:hx-fade 1.4s ease .2s both}
+.hx5-foot{justify-content:center;max-width:none}
+.hx5-foot .hx-facts{gap:0}
+.hx5-foot .hx-facts > div{text-align:center;padding:14px clamp(22px,3vw,44px) 0;min-width:0}
+.hx5-foot .hx-sep{width:1px;align-self:stretch;margin-top:14px;background:var(--line)}
+@media (max-width:1300px){.hx5 h1{max-width:20ch}}
+@media (max-height:760px) and (min-width:1101px){.hx5-frame{width:min(100%, calc(30vh * 1.7924 + 28px))}}
+@media (max-width:700px){
+  .hx5-frame{width:100%}
+  .hx5-foot{align-items:center}
+  .hx5-foot .hx-facts{display:flex;width:auto}
+  .hx5-foot .hx-facts > div{padding-inline:14px}
+}
