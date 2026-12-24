@@ -64,40 +64,19 @@
   .hx5-frame{margin-top:18px}
   .hx5-foot{margin-top:14px}
 }
-
-/* round 2: the whole picture shows (the frame keeps the photo's own ratio); the line under the picture
-   runs exactly as wide as the picture: the sentence on its right edge, the three facts on its left edge */
-.hx5 h1{max-width:none}
-.hx5-frame{width:min(100%, calc(40vh * 1.7778 + 28px), 1180px)}
-.hx5-pic{height:auto;aspect-ratio:16/9}
-.hx5-pic img{animation:hx-fade 1.4s ease .2s both}
-.hx5-foot{width:min(100%, calc(40vh * 1.7778 + 28px), 1180px);max-width:none;justify-content:space-between;align-items:flex-end}
-.hx5-foot .hx-note{text-align:right;margin:0}
-.hx5-foot .hx-facts{gap:clamp(24px,3vw,44px)}
-.hx5-foot .hx-facts > div{min-width:0;text-align:right}
-.hx5-foot .hx-facts b{text-align:right}
-@media (max-width:1300px) and (min-height:821px){.hx5 h1{max-width:20ch}}
-
-@media (max-width:700px){
-  .hx5-frame,.hx5-foot{width:100%}
-}
-/* each fact: the figure and its label start on the same right edge, labels on one line */
-.hx5-foot .hx-facts > div{display:flex;flex-direction:column;align-items:flex-start}
+/* round 5: the first layout again (wide picture, full-width line beneath), with the new team picture.
+   The wide frame shows the band of the picture that holds the two lawyers and the firm's sign. */
+.hx5-pic img{object-position:50% 40%;filter:brightness(.86) saturate(.92) contrast(1.02);animation:hx-fade 1.4s ease .2s both}
+/* the three facts: equal columns, so the three gold lines are the same length; each figure starts on
+   the same right edge as its label */
+.hx5-foot .hx-facts{display:grid;grid-template-columns:repeat(3,max-content);column-gap:clamp(28px,3.4vw,52px)}
+.hx5-foot .hx-facts > div{min-width:0;width:7.6rem;display:flex;flex-direction:column;align-items:flex-start;text-align:right}
 .hx5-foot .hx-facts span{white-space:nowrap}
-@media (max-width:700px){.hx5-foot .hx-facts span{white-space:normal}}
-/* the team picture is a little brighter than the room: settle it into the dark page */
-.hx5-pic img{filter:brightness(.86) saturate(.92) contrast(1.02)}
-/* round 4: the picture and the line under it never shrink below a readable width; on short screens
-   the headline and spacing tighten instead, and the sentence keeps to its two lines */
-.hx5-frame,.hx5-foot{width:min(100%, max(660px, calc(40vh * 1.7778 + 28px)), 1180px)}
-.hx5-foot .hx-note{flex:1 1 auto;min-width:15.5em;max-width:none}
-.hx5-foot .hx-facts{flex:none}
-@media (max-height:820px) and (min-width:701px){
-  .hx5 .panel{padding-block:98px 64px}
-  .hx5-frame,.hx5-foot{width:min(100%, max(600px, calc((100vh - 372px) * 1.7778 + 28px)), 1180px)}
-  .hx5-head{gap:10px}
-  .hx5 h1{font-size:clamp(2rem,6.2vh,3.4rem)}
-  .hx5-frame{margin-top:16px}
-  .hx5-foot{margin-top:12px}
+/* the sentence sits on the same baseline as the labels, at the picture's right edge */
+.hx5-foot{align-items:flex-end}
+.hx5-foot .hx-note{margin:0;line-height:1.6}
+@media (max-width:700px){
+  .hx5-foot .hx-facts{grid-template-columns:repeat(3,minmax(0,1fr));width:100%}
+  .hx5-foot .hx-facts > div{width:auto}
+  .hx5-foot .hx-facts span{white-space:normal}
 }
-@media (max-width:700px){.hx5-frame,.hx5-foot{width:100%}.hx5-foot .hx-note{min-width:0}}
