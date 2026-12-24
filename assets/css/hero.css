@@ -80,3 +80,24 @@
   .hx5-foot .hx-facts > div{width:auto}
   .hx5-foot .hx-facts span{white-space:normal}
 }
+/* round 6: the picture keeps a 2:1 window (head to desk always in view); the frame narrows on short
+   screens instead of slicing the picture, and the line beneath follows the frame's edges */
+.hx5-pic{height:auto;aspect-ratio:2/1}
+.hx5-pic img{object-position:50% 52%}
+.hx5-frame,.hx5-foot{width:min(100%, 1180px, max(var(--hx5-min), calc((100vh - var(--hx5-rest)) * 2 + 28px)));max-width:none;margin-inline:auto}
+.hx5{--hx5-rest:585px;--hx5-min:760px}
+@media (max-height:820px) and (min-width:900px){
+  .hx5{--hx5-rest:390px;--hx5-min:720px}
+  .hx5-pic{aspect-ratio:2.2/1}
+  .hx5-frame,.hx5-foot{width:min(100%, 1180px, max(var(--hx5-min), calc((100vh - var(--hx5-rest)) * 2.2 + 28px)))}
+  .hx5-foot .hx-facts{column-gap:36px}
+  .hx5-foot .hx-facts > div{width:7rem}
+  .hx5 .panel{padding-block:96px 64px}
+  .hx5 h1{max-width:none;font-size:clamp(2rem,6.2vh,3.2rem)}
+  .hx5-frame{margin-top:12px}
+  .hx5-foot{margin-top:10px}
+}
+@media (max-width:700px){
+  .hx5-frame,.hx5-foot{width:100%}
+  .hx5-pic{aspect-ratio:16/9}
+}
